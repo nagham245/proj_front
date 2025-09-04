@@ -1,0 +1,35 @@
+<h2>My Items</h2>
+<div class="items-grid">
+<div *ngFor="let item of items" class="item-card">
+  <div *ngIf="editingItemId !== item.id">
+    <h3>{{ item.name }}</h3>
+    <p><strong>Description:</strong> {{ item.description }}</p>
+    <p><strong>Price:</strong> {{ item.price }}</p>
+    <p><strong>Category:</strong> {{ item.category }}</p>
+    <p><strong>Condition:</strong> {{ item.condition }}</p>
+    <p><strong>Location:</strong> {{ item.location }}</p>
+    <p><strong>Phone:</strong> {{ item.phone }}</p>
+    <img *ngIf="item.image" [src]="item.image" alt="{{ item.name }}" />
+
+    <div class="item-buttons">
+      <button class="btn edit-btn" (click)="startEdit(item)">Edit</button>
+      <button class="btn delete-btn" (click)="deleteItem(item.id)">Delete</button>
+    </div>
+  </div>
+<div *ngIf="editingItemId === item.id" class="edit-form">
+  <input [(ngModel)]="editFormData.name" placeholder="Name" />
+  <input [(ngModel)]="editFormData.description" placeholder="Description" />
+  <input [(ngModel)]="editFormData.price" type="number" placeholder="Price" />
+  <input [(ngModel)]="editFormData.category" placeholder="Category" />
+  <input [(ngModel)]="editFormData.condition" placeholder="Condition" />
+  <input [(ngModel)]="editFormData.location" placeholder="Location" />
+  <input [(ngModel)]="editFormData.phone" placeholder="Phone" />
+  <input type="file" (change)="handleFileInput($event)" />
+
+  <div class="edit-buttons">
+    <button class="btn save-btn" (click)="saveEdit()">Save</button>
+    <button class="btn cancel-btn" (click)="cancelEdit()">Cancel</button>
+  </div>
+</div>
+
+</div>

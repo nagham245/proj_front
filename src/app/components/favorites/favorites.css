@@ -1,0 +1,129 @@
+.favorites-container {
+  max-width: 1000px;
+  margin: 5rem auto;
+  padding: 2rem;
+  background-color: #e0dfdc;
+  border-radius: 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4e3b34;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(61, 47, 42, 0.1);
+}
+
+.favorites-container h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #c7a27c, #f0d6b6, #c7a27c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+  animation: slideInFromTop 1s ease forwards;
+}
+
+.favorites-container p {
+  font-size: 1.5rem;
+  color: #6b5a52;
+  margin-bottom: 2rem;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Grid of favorites */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+/* Favorite card */
+.favorite-card {
+  background: #fdfaf6;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 250px;
+  height: 380px; /* كل الكروت بنفس الحجم */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Image */
+.favorite-card img {
+  width: 100%;
+  height: 180px; /* ارتفاع ثابت */
+  object-fit: contain; /* يظهر الصورة كاملة بدون قص */
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Item title */
+.favorite-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+  color: #5a3825;
+}
+
+/* Item price */
+.favorite-card p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #6b5a52;
+}
+
+/* Buttons */
+.favorite-card .remove-btn,
+.favorite-card .details-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  text-decoration: none; /* يشيل أي خط */
+  display: inline-block;
+}
+
+.favorite-card .remove-btn {
+  background: linear-gradient(135deg, #c43e1d, #f0d6b6);
+  color: white;
+}
+
+.favorite-card .remove-btn:hover {
+  background: linear-gradient(135deg, #9c2d15, #c7a27c);
+  transform: translateY(-2px);
+}
+
+.favorite-card .details-btn {
+  background: linear-gradient(135deg, #3b2713, #f0d6b6);
+  color: white;
+}
+
+.favorite-card .details-btn:hover {
+  background: linear-gradient(135deg, #3b2713, #c7a27c);
+  transform: translateY(-2px);
+}
+
+/* Empty message */
+.empty-msg {
+  font-size: 1.2rem;
+  color: #6b5a52;
+  margin-top: 2rem;
+}
+
+/* Animations */
+@keyframes slideInFromTop {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}

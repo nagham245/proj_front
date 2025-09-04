@@ -1,0 +1,24 @@
+<div class="favorites-container">
+  <h1>My Favorites</h1>
+  <p>Here are the items you added to your favorites.</p>
+
+  <div *ngIf="favoriteItems.length > 0" class="favorites-grid">
+    <div *ngFor="let item of favoriteItems" class="favorite-card">
+      <img *ngIf="item.image" [src]="item.image" alt="{{ item.name }}">
+      <h3>{{ item.name }}</h3>
+      <p>Price: {{ item.price }}</p>
+
+      <button (click)="removeFromFavorites(item.id)" class="remove-btn">
+        Remove
+      </button>
+
+      <button [routerLink]="['/dashboard/items', item.id]" class="details-btn">
+        More Details
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="favoriteItems.length === 0" class="empty-msg">
+    No favorites yet. Go add some items!
+  </p>
+</div>

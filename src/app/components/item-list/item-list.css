@@ -1,0 +1,115 @@
+.item-list-container {
+  max-width: 1000px;
+  margin: 5rem auto;
+  padding: 2rem;
+  background-color: #e0dfdc;
+  border-radius: 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4e3b34;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(61, 47, 42, 0.1);
+}
+
+.item-list-container h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #c7a27c, #f0d6b6, #c7a27c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+.item-list-container p {
+  font-size: 1.5rem;
+  color: #6b5a52;
+  margin-bottom: 2rem;
+}
+
+/* Grid of items */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem; /* مسافة بين الكروت */
+  justify-items: center;
+}
+
+/* Item card */
+.item-card {
+  background: #fdfaf6;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 250px;
+  height: 400px; /* ارتفاع ثابت لكل الكروت */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* يفرق بين الصورة والعناوين والأزرار */
+}
+
+/* Image */
+.item-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Item title */
+.item-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+  color: #5a3825;
+}
+
+/* Item price */
+.item-card p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #6b5a52;
+}
+
+/* Buttons */
+.item-card .favorite-btn,
+.item-card .details-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: block; /* كل زر ياخد سطر كامل */
+  margin-bottom: 8px; /* مسافة بين الزرار التاني */
+}
+
+.favorite-btn {
+  background: linear-gradient(135deg, #a2776d, #f0d6b6);
+  color: white;
+}
+
+.favorite-btn:hover:enabled {
+  background: linear-gradient(135deg, #9c2d15, #c7a27c);
+  transform: translateY(-2px);
+}
+
+.favorite-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.details-btn {
+  background: linear-gradient(135deg, #3b2713, #f0d6b6);
+  color: white;
+}
+
+.details-btn:hover {
+  background: linear-gradient(135deg, #3b2713, #c7a27c);
+  transform: translateY(-2px);
+}

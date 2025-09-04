@@ -1,0 +1,15 @@
+<div *ngIf="item" class="item-details">
+  <h2>{{ item.name }}</h2>
+  <p><strong>Description:</strong> {{ item.description }}</p>
+  <p><strong>Price:</strong> {{ item.price }}</p>
+  <p *ngIf="item.category"><strong>Category:</strong> {{ item.category }}</p>
+  <p *ngIf="item.condition"><strong>Condition:</strong> {{ item.condition }}</p>
+  <p *ngIf="item.location"><strong>Location:</strong> {{ item.location }}</p>
+  <p *ngIf="item.phone"><strong>Phone:</strong> {{ item.phone }}</p>
+<p><strong>Owner:</strong> {{ item.owner }}</p>
+  <img *ngIf="item.image" [src]="item.image" alt="{{ item.name }}" width="300" />
+</div>
+
+<div *ngIf="!item">
+  <p>Loading item details...</p>
+</div>

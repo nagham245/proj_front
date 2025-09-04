@@ -1,0 +1,126 @@
+h2 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #c7a27c, #f0d6b6, #c7a27c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem; /* مسافة بين الكروت */
+  justify-items: center;
+}
+
+.item-card {
+  background: #fdfaf6;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.item-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.item-card h3 {
+  margin: 5px 0;
+  font-size: 1.2rem;
+  color: #5a3825;
+}
+
+.item-card p {
+  font-size: 1rem;
+  color: #6b5a52;
+  margin: 2px 0;
+  text-align: left;
+  width: 100%;
+}
+
+/* Buttons */
+.item-buttons,
+.edit-buttons {
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 10px;
+  flex-wrap: wrap; /* يسمح للزرار ينزلوا تحت لو مش في مساحة */
+}
+
+.btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #3b2713, #f0d6b6);
+}
+
+.edit-btn:hover {
+  background: linear-gradient(135deg, #3b2713, #c7a27c);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #c43e1d, #f0d6b6);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #9c2d15, #c7a27c);
+  transform: translateY(-2px);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #3b6d3b, #f0d6b6);
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, #2f4b2f, #c7a27c);
+  transform: translateY(-2px);
+}
+
+.cancel-btn {
+  background: linear-gradient(135deg, #c43e1d, #f0d6b6);
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(135deg, #9c2d15, #c7a27c);
+  transform: translateY(-2px);
+}
+
+/* Edit form inputs */
+.edit-form input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.edit-form input:focus {
+  border-color: #8b5e34;
+}

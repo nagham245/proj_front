@@ -1,0 +1,90 @@
+<div class="item-form-container">
+  <div class="item-form-box">
+    <h2>Add New Product</h2>
+    <form (ngSubmit)="onSubmit(itemForm)" #itemForm="ngForm">
+
+      <!-- Category -->
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="category" name="category" required #categoryRef="ngModel">
+          <option value="" disabled selected>Select category</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+        <div *ngIf="categoryRef.invalid && categoryRef.touched" class="error-msg">
+          Category is required
+        </div>
+      </div>
+
+      <!-- Product Name -->
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" [(ngModel)]="name" name="name" required #nameRef="ngModel" />
+        <div *ngIf="nameRef.invalid && nameRef.touched" class="error-msg">
+          Product name is required
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="form-group">
+        <label>Price ($)</label>
+        <input type="number" [(ngModel)]="price" name="price" required #priceRef="ngModel" />
+        <div *ngIf="priceRef.invalid && priceRef.touched" class="error-msg">
+          Price is required
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="description" name="description" rows="3" required #descRef="ngModel"></textarea>
+        <div *ngIf="descRef.invalid && descRef.touched" class="error-msg">
+          Description is required
+        </div>
+      </div>
+
+      <!-- Condition -->
+      <div class="form-group">
+        <label>Condition</label>
+        <select [(ngModel)]="condition" name="condition" required #condRef="ngModel">
+          <option value="" disabled selected>Select condition</option>
+          <option *ngFor="let c of conditions" [value]="c">{{ c }}</option>
+        </select>
+        <div *ngIf="condRef.invalid && condRef.touched" class="error-msg">
+          Condition is required
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" [(ngModel)]="location" name="location" required #locRef="ngModel" />
+        <div *ngIf="locRef.invalid && locRef.touched" class="error-msg">
+          Location is required
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" [(ngModel)]="phone" name="phone" required pattern="^[0-9]{10,15}$" #phoneRef="ngModel" />
+        <div *ngIf="phoneRef.errors?.['required'] && phoneRef.touched" class="error-msg">
+          Phone number is required
+        </div>
+        <div *ngIf="phoneRef.errors?.['pattern'] && phoneRef.touched" class="error-msg">
+          Enter valid number (10-15 digits)
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="form-group">
+        <label>Product Image</label>
+        <input type="file" (change)="onFileSelected($event)" required />
+        <div *ngIf="!file && fileTouched" class="error-msg">
+          Product image is required
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="itemForm.invalid || !file">Add Product</button>
+    </form>
+  </div>
+</div>
